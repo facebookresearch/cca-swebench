@@ -43,3 +43,17 @@ GPT5_2_THINKING = LLMParams(
         ).dict(),
     },
 )
+
+
+CLAUDE_4_7_OPUS_THINKING = LLMParams(
+    model="claude-opus-4-7",
+    initial_max_tokens=16384,
+    temperature=1.0,
+    top_p=None,
+    additional_kwargs={
+        "thinking": ant.Thinking(
+            type=ant.ThinkingType.ADAPTIVE,
+        ).dict(),
+        "output_config": {"effort": "high"},
+    },
+)

@@ -175,6 +175,7 @@ class Message(BaseModel):
 class ThinkingType(str, enum.Enum):
     ENABLED = "enabled"
     DISABLED = "disabled"
+    ADAPTIVE = "adaptive"
 
 
 class Thinking(Serializable):
@@ -315,6 +316,7 @@ class Body(BaseModel):
     tool_choice: ToolChoice | None = Field(default=None)
     tools: list[ToolLike] | None = Field(default=None)
     top_p: float | None = Field(default=None)
+    output_config: dict[str, Any] | None = Field(default=None)
     anthropic_version: str = Field(...)
     anthropic_beta: list[str] | None = Field(default=None)
 

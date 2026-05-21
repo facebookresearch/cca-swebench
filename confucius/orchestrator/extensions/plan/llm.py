@@ -33,7 +33,7 @@ class LLMPlannerExtension(TokenEstimatorExtension):
     included_in_system_prompt: bool = False
     llm_params: LLMParams = Field(
         default=LLMParams(
-            model="gpt-5.2",
+            model="claude-opus-4-7",
             initial_max_tokens=4096,
         ),
         description="The LLM parameters to use for the planner.",

@@ -1,3 +1,5 @@
+> **Latest update (2026-05-21):** SWE-bench-pro score: **71%**
+
 # A Simple Agent Harness Design
 
 This repo is a minimal harness of [Confucius Code Agent (CCA)](https://arxiv.org/abs/2512.10398) to run [SWEBench-Pro](https://scale.com/leaderboard/swe_bench_pro_public)

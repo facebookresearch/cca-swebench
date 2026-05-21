@@ -52,6 +52,7 @@ class ClaudeChat(BedrockBase, BaseChatModel):
     thinking: ant.Thinking | None = Field(default=None)
     tool_choice: ant.ToolChoice | None = Field(default=None)
     tools: list[ant.ToolLike] | None = Field(default=None)
+    output_config: dict | None = Field(default=None)
 
     include_stop_sequence: bool = Field(
         default=True,
@@ -72,7 +73,7 @@ class ClaudeChat(BedrockBase, BaseChatModel):
     def _is_thinking_enabled(self) -> bool:
         """Return whether the model supports thinking."""
         return (
-            self.thinking is not None and self.thinking.type == ant.ThinkingType.ENABLED
+            self.thinking is not None and self.thinking.type in (ant.ThinkingType.ENABLED, ant.ThinkingType.ADAPTIVE)
         )
 
     async def _get_invoke_model_request_body(
@@ -89,6 +90,7 @@ class ClaudeChat(BedrockBase, BaseChatModel):
             thinking=self.thinking,
             tool_choice=self.tool_choice,
             tools=self.tools,
+            output_config=self.output_config,
         )
         for msg in input_messages:
             last_role: ant.MessageRole | None = (

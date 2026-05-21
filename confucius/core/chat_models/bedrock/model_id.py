@@ -22,6 +22,8 @@ MODEL_ID_MAP = {
     # Claude 4 Opus
     "claude-opus-4": "us.anthropic.claude-opus-4-20250514-v1:0",
     "claude-4-opus": "us.anthropic.claude-opus-4-20250514-v1:0",
+    # Claude 4.7 Opus
+    "claude-opus-4-7": "us.anthropic.claude-opus-4-7",
 }
 
 
