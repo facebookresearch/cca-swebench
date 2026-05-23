@@ -6,7 +6,7 @@ botocore==1.39.10
 google-genai==1.11.0
 httpx==0.28.1
 ipython==8.12.2
-langchain==0.3.21
+langchain==0.3.30
 langchain-community>=0.3.0
 langchain-core>=0.3.45
 loguru==0.7.1
